@@ -1,22 +1,10 @@
-// ============================================================
-// Emo-Tion — الحسابات وحفظ النتائج (Supabase)
-// ------------------------------------------------------------
-// 👇👇 عدّلي القيم الثلاث اللي تحت بس، وباقي الملف جاهز 👇👇
-// الخطوات كاملة في ملف README-accounts.md
-// ============================================================
-
-// 1) رابط مشروع Supabase (من Settings > API > Project URL)
+// Emo-Tion accounts (Supabase)
 const SUPABASE_URL = "https://jcnuivyhwcntrnbqftyx.supabase.co";
 
-// 2) المفتاح العام anon public (من Settings > API)
-//    آمن إنه يظهر في الموقع طالما Row Level Security مفعّلة (ملف supabase-setup.sql يفعّلها)
 const SUPABASE_ANON_KEY = "sb_publishable_xVd6kEbtiykp0FkbYHB1lA_1_XW0Csn";
 
-// 3) رقم واتساب المعلمة بصيغة دولية، أرقام فقط بدون + وبدون مسافات
-//    مثال: رقم سعودي يبدأ بـ 966 ثم الرقم بدون الصفر الأول
 const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's number) - replace with teacher's number when confirmed
 
-// ============================================================
 
 (function () {
     "use strict";
@@ -61,7 +49,6 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
         return "صار خطأ بسيط، حاولي مرة ثانية بعد شوي 💗";
     }
 
-    // ---------- التنقل بين الصفحات ----------
     function hideAllPages() {
         ["homePage", "aboutUs", "offersPage", "quizPage", "authPage", "dashboardPage"]
             .forEach(function (id) {
@@ -104,7 +91,6 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
         if (dashBtn) dashBtn.classList.toggle("hidden", !currentUser);
     }
 
-    // ---------- الملف الشخصي ----------
     async function upsertProfile(user, displayName) {
         if (!client || !user) return;
         const name =
@@ -114,7 +100,6 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
         await client.from("profiles").upsert({ id: user.id, display_name: name });
     }
 
-    // ---------- تحميل النتائج المحفوظة ----------
     async function fetchSaved() {
         if (!client || !currentUser) return { quiz: [], wheel: [], profile: null };
         const [profileRes, quizRes, wheelRes] = await Promise.all([
@@ -189,7 +174,6 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
         }
     }
 
-    // ---------- حفظ نتيجة الاختبار والعجلة ----------
     async function handleQuizResult(level, scores) {
         const status = $("resultSaveStatus");
         if (!configured) {
@@ -242,7 +226,6 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
         get user() { return currentUser; }
     };
 
-    // ---------- نماذج الدخول والتسجيل ----------
     function bindAuthForms() {
         const loginForm = $("loginForm");
         const signupForm = $("signupForm");
@@ -310,7 +293,6 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
         });
     }
 
-    // ---------- نموذج التسجيل: حفظ + رسالة واتساب للمعلمة ----------
     function bindBookingForm() {
         const form = $("bookingForm");
         if (!form) return;
@@ -322,7 +304,7 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
             if (phone.replace(/\D/g, "").length < 7) {
                 if (message) {
                     message.textContent = "تأكدي من رقم الواتساب وحاولي مرة ثانية 💗";
-                    message.style.color = "#c34b88";
+                    message.style.color = "#7b4b9b";
                 }
                 return;
             }
@@ -347,7 +329,6 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
                 openedWhatsApp = !!window.open(url, "_blank");
             }
 
-            // 2) الحفظ في Supabase إذا كانت مسجلة دخول
             let saved = false;
             if (configured && currentUser) {
                 try {
@@ -372,11 +353,10 @@ const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's numbe
             } else {
                 message.textContent = "تعذر فتح الواتساب، تأكدي إن النوافذ المنبثقة مسموحة وحاولي مرة ثانية 💗";
             }
-            message.style.color = "#c34b88";
+            message.style.color = "#7b4b9b";
         });
     }
 
-    // ---------- استعادة الجلسة عند فتح الصفحة ----------
     async function init() {
         bindAuthForms();
         bindBookingForm();

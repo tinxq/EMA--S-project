@@ -121,7 +121,7 @@ function updateQuizProgress() {
 }
 
 function launchConfetti() {
-    const colors = ["#ffb6c1", "#c34b88", "#cda4f7", "#fff68f", "#7edb82", "#87cefa"];
+    const colors = ["#7b4b9b", "#b085c2", "#cda4f7", "#e6d7f2", "#ffd700", "#8a71a9"];
     const wrap = document.createElement("div");
     wrap.className = "confetti-wrap";
     wrap.setAttribute("aria-hidden", "true");
