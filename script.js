@@ -1,4 +1,22 @@
+
+function hideAccountPages() {
+    const auth = document.getElementById("authPage");
+    const dash = document.getElementById("dashboardPage");
+    if (auth) auth.classList.add("hidden");
+    if (dash) dash.classList.add("hidden");
+}
+
 function startQuiz() {
+    // إعادة الاختبار من البداية حتى لو سبق وأكملته
+    currentLevel = 0;
+    scores = {};
+    Object.keys(answeredByLevel).forEach(k => delete answeredByLevel[k]);
+    finalLevel = "Pre";
+    const msg = document.getElementById("message");
+    if (msg) { msg.classList.add("hidden"); msg.innerHTML = ""; }
+    const nb = document.getElementById("nextBtn");
+    if (nb) { nb.textContent = "Next Level"; nb.onclick = nextLevel; }
+    hideAccountPages();
     document.getElementById("homePage").classList.add("hidden");
     document.getElementById("aboutUs").classList.add("hidden");
     document.getElementById("quizPage").classList.remove("hidden");
@@ -8,6 +26,7 @@ function startQuiz() {
 }
 
 function offers() {
+    hideAccountPages();
     document.getElementById("aboutUs").classList.add("hidden");
     document.getElementById("quizPage").classList.add("hidden");
     document.getElementById("homePage").classList.add("hidden");
@@ -16,6 +35,7 @@ function offers() {
 }
 
 function showHome() {
+    hideAccountPages();
     document.getElementById("aboutUs").classList.add("hidden");
     document.getElementById("quizPage").classList.add("hidden");
     document.getElementById("homePage").classList.remove("hidden");
@@ -24,6 +44,7 @@ function showHome() {
      window.scrollTo({ top: 0, behavior: 'auto' });
 }
 function aboutUs() {
+    hideAccountPages();
     document.getElementById("quizPage").classList.add("hidden");
     document.getElementById("homePage").classList.add("hidden");
     document.getElementById("aboutUs").classList.remove("hidden");
@@ -33,7 +54,8 @@ function aboutUs() {
 
 const levels = [ "Pre", "A1", "A2", "B1", "B2"];
 let currentLevel = 0;
-let scores = {}; 
+let scores = {};
+const answeredByLevel = {}; // level -> { questionIndex: true }
 const passThreshold = 4; 
 
 const questions = {
@@ -54,7 +76,7 @@ const questions = {
 "A2": [
     { q: "Dear John.What a day!!!It's started with me feeling a bit sick, but yet I went to work, but I found out I got fired from my work, I went back home and there's no food in my fridge, so here I'm sitting in my couch trying to understand My day.From. Ema.<br>How was Ema's day?", options: ["Outstanding", "Horrible", "Lovely"], answer: "Horrible" },
     { q: "Which sentence is correct", options: ["ema spent last vacation in London", "Ema spend last vacation in London", "Ema spent last vacation in London"], answer: "Ema spent last vacation in London" },
-    { q: "While you are standing next to the school, across from Jim's house, someone asks you how to get to Shop Road.Which of the following directions would be correct to guide them there?", img:"photos/map2.jpg", imgClass:"map-img", options: ["Take Flower Road north until you get to Plant Road, then turn left. Shop Road is straight ahead after the bus stop.", "Go up Park Street until you reach Market Road, then turn left. Shop Road will be on your right.", "Walk along School Road until you reach the playground, keep going straight past the playground until you face the Shops Road."], answer: "Walk along School Road until you reach the playground, keep going straight past the playground until you face the Shops Road." },
+    { q: "While you are standing next to the school, across from Jim's house, someone asks you how to get to Shop Road.Which of the following directions would be correct to guide them there?", img:"photos/map2.JPG", imgClass:"map-img", options: ["Take Flower Road north until you get to Plant Road, then turn left. Shop Road is straight ahead after the bus stop.", "Go up Park Street until you reach Market Road, then turn left. Shop Road will be on your right.", "Walk along School Road until you reach the playground, keep going straight past the playground until you face the Shops Road."], answer: "Walk along School Road until you reach the playground, keep going straight past the playground until you face the Shops Road." },
     { q: "Watch out! The car......", audio: "", options: ["Came", " Come", "Is coming"], answer: "Is coming" },
     { q: "Why she doesn't like frozen meals?", audio: "photos/A2.mp3", options: ["Not very healthy", "Because it is a pre-made food", "The taste is not really fresh"], answer: "The taste is not really fresh" }
 ],
@@ -80,7 +102,45 @@ const messgLevelel = {
     "B2": ["وصلتي لهنا كم انتِ مذهلة ومثابرة 💕مستواك أقوى تفهمين تتحدثين أطول ونصوص عميقة، وتتكلمين بطلاقة جيدة، لكن تحتاجين كلمات أدق وثقة أكبر في المواقف الرسمية."]
 };
 
+
+function updateQuizProgress() {
+    const levelName = levels[currentLevel];
+    const total = questions[levelName] ? questions[levelName].length : 0;
+    const answered = answeredByLevel[levelName]
+        ? Object.keys(answeredByLevel[levelName]).length : 0;
+    const text = document.getElementById("quizProgressText");
+    const bar = document.getElementById("quizProgressBar");
+    if (text) {
+        text.textContent = `المستوى ${currentLevel + 1} من ${levels.length} (${levelName}) — جاوبتِ على ${answered} من ${total}`;
+    }
+    if (bar) {
+        const overall = total
+            ? ((currentLevel + answered / total) / levels.length) * 100 : 0;
+        bar.style.width = overall + "%";
+    }
+}
+
+function launchConfetti() {
+    const colors = ["#ffb6c1", "#c34b88", "#cda4f7", "#fff68f", "#7edb82", "#87cefa"];
+    const wrap = document.createElement("div");
+    wrap.className = "confetti-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 60; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random() * 0.6) + "s";
+        piece.style.animationDuration = (2.2 + Math.random() * 1.6) + "s";
+        if (i % 3 === 0) piece.style.borderRadius = "50%";
+        wrap.appendChild(piece);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 4500);
+}
+
 function loadLevel() {
+    if (!levels[currentLevel] || !questions[levels[currentLevel]]) return;
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     const quizDiv = document.getElementById("quiz");
@@ -93,7 +153,8 @@ function loadLevel() {
         if(item.img) html += `<img src="${item.img}" alt="" class="${item.imgClass || ''}">`;
         if(item.audio) html += `<audio controls src="${item.audio}"></audio>`;
         item.options.forEach(opt => {
-            html += `<label class="option"><input type="radio" name="q${index}" value="${opt}" onchange="checkAnswer(${index}, '${opt}')"> ${opt}</label>`;
+            const safeOpt = opt.replace(/"/g, "&quot;");
+            html += `<label class="option"><input type="radio" name="q${index}" value="${safeOpt}" onchange="checkAnswer(${index}, this.value)"> ${opt}</label>`;
         });
         html += `<div class="feedback" id="feedback${index}" style="margin-top:5px;font-weight:bold;"></div>`;
         html += `</div>`;
@@ -101,28 +162,48 @@ function loadLevel() {
     });
 
     document.getElementById("nextBtn").classList.remove("hidden");
+    updateQuizProgress();
 }
 
 function checkAnswer(index, selected) {
-    const item = questions[levels[currentLevel]][index];
+    const levelName = levels[currentLevel];
+    const item = questions[levelName] && questions[levelName][index];
     const feedback = document.getElementById(`feedback${index}`);
+    if (!item || !feedback) return;
+    const isCorrect = selected === item.answer;
 
-    if(selected === item.answer) {
-        scores[levels[currentLevel]] = scores[levels[currentLevel]] || 0;
+    // تحديث النتيجة بشكل صحيح حتى لو غيّرت إجابتها
+    scores[levelName] = scores[levelName] || 0;
+    const wasCorrect = feedback.dataset.correct === "true";
+    if (isCorrect && !wasCorrect) scores[levelName]++;
+    if (!isCorrect && wasCorrect) scores[levelName]--;
+    feedback.dataset.correct = isCorrect ? "true" : "false";
 
-        if(!feedback.dataset.correct) {
-            scores[levels[currentLevel]]++;
-            feedback.dataset.correct = "true";
+    answeredByLevel[levelName] = answeredByLevel[levelName] || {};
+    answeredByLevel[levelName][index] = true;
+
+    // تلوين الخيارات فورًا
+    document.querySelectorAll(`input[name="q${index}"]`).forEach(input => {
+        const label = input.closest(".option");
+        if (!label) return;
+        label.classList.remove("option-correct", "option-wrong", "option-selected");
+        if (input.value === item.answer) label.classList.add("option-correct");
+        if (input.checked) {
+            label.classList.add("option-selected");
+            if (!isCorrect) label.classList.add("option-wrong");
         }
-    }
-
-    const allAnswered = questions[levels[currentLevel]].every((_, i) => {
-        const f = document.getElementById(`feedback${i}`);
-        return f.textContent !== "";
     });
+
+    feedback.textContent = isCorrect
+        ? "أحسنتِ! إجابة صحيحة 🎉"
+        : `مو مشكلة 💗 الإجابة الصحيحة: ${item.answer}`;
+    feedback.className = "feedback " + (isCorrect ? "feedback-correct" : "feedback-wrong");
+
+    updateQuizProgress();
 }
 let finalLevel = "Pre"; 
 function nextLevel() {
+  if (currentLevel >= levels.length) return;
   const levelName = levels[currentLevel];
   const correctAnswers = scores[levelName] || 0;
 
@@ -185,7 +266,7 @@ const levelInfo = {
 };
 
 
-async function showFinalResult(finalLevel = "Pre0") {
+async function showFinalResult(finalLevel = "Pre") {
 document.getElementById("nextBtn").classList.add("hidden");
 const quizDiv = document.getElementById("quiz");
 quizDiv.innerHTML = "";
@@ -195,7 +276,7 @@ messageDiv.classList.remove("hidden");
 
  window.scrollTo({ top: 0, behavior: 'auto' });
 
-const info = levelInfo[finalLevel];
+const info = levelInfo[finalLevel] || levelInfo["Pre"];
 let html = `
 <div class="result-box">
   <h1 class="congrats-msg">🎉 اكملتِ الإختبار! أنا حقًا فخورة بك 👏</h1>
@@ -213,9 +294,18 @@ let html = `
 
   <!-- زر المزيد -->
   <button id="moreBtn" class="more-btn" onclick="toggleMore()">المزيد</button>
+  <p id="resultSaveStatus" class="save-status" dir="rtl" aria-live="polite"></p>
 </div>
 `;
-messageDiv.innerHTML = html; }
+messageDiv.innerHTML = html;
+launchConfetti();
+if (window.EmoAuth && typeof window.EmoAuth.handleQuizResult === "function") {
+    window.EmoAuth.handleQuizResult(finalLevel, Object.assign({}, scores));
+} else {
+    const st = document.getElementById("resultSaveStatus");
+    if (st) st.textContent = "سجّلي حسابك عشان تنحفظ نتيجتك وترجعين لها أي وقت 💗";
+}
+}
 
 document.querySelectorAll('.read-more-btn').forEach(button => {
 button.addEventListener('click', () => {
@@ -248,20 +338,14 @@ const tips = [
     const button = document.getElementById("tipButton");
   
 
-    box.innerHTML = '<img src="photos/ad8.png" alt="photo" id="remember">';
+    box.innerHTML = '<img src="photos/ad8.PNG" alt="Emo-Tion" id="remember">';
   
     button.innerText = "Click me";
     index = 0;
   }
   function scrollBoard(boardId, amount) {
     const board = document.getElementById(boardId);
-    board.scrollBy({
-        top: amount,
-        behavior: 'smooth'
-    });
-}
-function scrollBoard(boardId, amount) {
-    const board = document.getElementById(boardId);
+    if (!board) return;
     board.scrollBy({
       top: amount,
       behavior: "smooth",
@@ -270,23 +354,61 @@ function scrollBoard(boardId, amount) {
   let current = 0;
 let spun = false; 
 
+const WHEEL_COLORS = [
+    { en: "green",  ar: "الأخضر 💚" },
+    { en: "red",    ar: "الأحمر ❤️" },
+    { en: "pink",   ar: "الوردي 🩷" },
+    { en: "blue",   ar: "الأزرق 💙" },
+    { en: "purple", ar: "البنفسجي 💜" },
+    { en: "yellow", ar: "الأصفر 💛" },
+    { en: "grey",   ar: "الرمادي 🩶" }
+];
+
 function spin(){
-  if (spun) return; 
-  spun = true; 
+  if (spun) return;
+  spun = true;
 
   const wheel = document.getElementById('wheel');
+  if (!wheel) { spun = false; return; }
+  const spinBtn = document.getElementById('spinBtn');
+  if (spinBtn) spinBtn.disabled = true;
+  const resultEl = document.getElementById('wheelResult');
   const rand = Math.floor(Math.random() * 7);
   const slice = 360 / 7;
-  const safeMargin = slice * 0.25; 
+  const safeMargin = slice * 0.25;
   const offset = slice / 2 + (Math.random() * (slice - safeMargin * 2) + safeMargin);
   const stopAngle = 360 - (rand * slice + offset);
   const turns = 5;
   current += turns * 360 + stopAngle;
   wheel.style.transform = `rotate(${current}deg)`;
+  if (resultEl) resultEl.textContent = "العجلة تدور... 🎡";
+
+  // اللون اللي وقف عنده السهم بعد ما تخلص الحركة (4 ثواني)
+  setTimeout(() => {
+    const pointerAngle = ((-(current % 360)) % 360 + 360) % 360;
+    const landed = WHEEL_COLORS[Math.floor(pointerAngle / slice) % 7];
+    if (resultEl) {
+        resultEl.textContent = `وقف السهم على اللون ${landed.ar} — احفظيه زين وارسليه مع نتيجتك في الواتساب 😉`;
+    }
+    if (window.EmoAuth && typeof window.EmoAuth.handleWheelResult === "function") {
+        window.EmoAuth.handleWheelResult(landed);
+    }
+  }, 4200);
 }
 document.querySelectorAll(".boxes .box1").forEach(box1 => {
-    box1.addEventListener("click", function () {
-      this.parentElement.classList.toggle("active");
+    box1.setAttribute("tabindex", "0");
+    box1.setAttribute("role", "button");
+    box1.setAttribute("aria-expanded", "false");
+    const toggleBox = function () {
+      const active = this.parentElement.classList.toggle("active");
+      this.setAttribute("aria-expanded", active ? "true" : "false");
+    };
+    box1.addEventListener("click", toggleBox);
+    box1.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleBox.call(this);
+      }
     });
   });
 
@@ -305,66 +427,4 @@ document.querySelectorAll(".boxes .box1").forEach(box1 => {
 
 
 
-const bookingForm = document.getElementById("bookingForm");
-const bookingMessage = document.getElementById("bookingMessage");
-
-if (bookingForm) {
-    bookingForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const submitButton = bookingForm.querySelector(
-            'button[type="submit"]'
-        );
-
-        const name = document.getElementById("studentName").value.trim();
-        const phone = document.getElementById("studentPhone").value.trim();
-        const level = document.getElementById("studentLevel").value;
-
-        const bookingData = {
-            name: name,
-            phone: phone,
-            level: level
-        };
-
-        bookingMessage.textContent = "جاري إرسال طلبك...";
-        submitButton.disabled = true;
-
-        try {
-            const response = await fetch(
-                "http://127.0.0.1:5001/booking",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(bookingData)
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "Request failed");
-            }
-
-            bookingMessage.textContent =
-                "تم إرسال طلبك بنجاح! سنتواصل معك قريبًا 💗";
-
-            bookingMessage.style.color = "green";
-
-            bookingForm.reset();
-
-        } catch (error) {
-            console.error("Booking error:", error);
-
-            bookingMessage.textContent =
-                "تعذر إرسال الطلب. حاولي مرة أخرى.";
-
-            bookingMessage.style.color = "red";
-
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
-}
-
+// نموذج التسجيل/الحجز يتعامل معه auth.js (حفظ في Supabase + رسالة واتساب للمعلمة)

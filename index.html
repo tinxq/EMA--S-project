@@ -14,14 +14,16 @@
 <header id="main-header">
     <div class="header-container">
         <nav class="socials">
-            <a href="https://www.instagram.com/emotion_by_ema?utm_source=ig_web_button_share_sheet&igsh=MTZpN2k5Ym02c3hwbg==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.facebook.com/share/1M4dEyMBRV/"target="_blank"><i class="fab fa-facebook"></i></a>
-            <a href="https://wa.me/message/RN3T7G7GLWWIA1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/emotion_by_ema?utm_source=ig_web_button_share_sheet&amp;igsh=MTZpN2k5Ym02c3hwbg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/share/1M4dEyMBRV/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+            <a href="https://wa.me/message/RN3T7G7GLWWIA1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
         </nav>
         <nav class="links">
-            <a href="#" onclick="showHome()">Home</a>
-            <a href="#" onclick="aboutUs()">about us</a>
-            <a href="#" onclick="offers()">offers</a>
+            <a href="#" onclick="showHome(); return false;">Home</a>
+            <a href="#" onclick="aboutUs(); return false;">about us</a>
+            <a href="#" onclick="offers(); return false;">offers</a>
+            <button type="button" class="nav-auth-btn" id="navAuthBtn" onclick="showAuth()">تسجيل الدخول</button>
+            <button type="button" class="nav-auth-btn hidden" id="navDashboardBtn" onclick="showDashboard()">حسابي 💗</button>
         </nav>
     </div>
 </header>
@@ -34,9 +36,9 @@
         <h2 class="warn">🛑 تنبيه هام 🛑</h2>
         <h4>هذا الموقع للنساء المهتمات بتطوير والاستثمار في عقلوهن فقط، ان لم تكوني كذالك فلا تضيعي زمنك هنا</h4></div>
 <div class="ad-photo">
-    <img src="photos/ad4.png   " alt="photo">
+    <img src="photos/ad4.png" alt="Emo-Tion">
 </div>
-<h1>
+<div class="story-intro">
 <p>انا<span> emo</span> مؤسسة منصة<span> Emo-Tion </span></p>
 <p>اعلم ان وجودك هنا ليس صدفة بل قرار ورغبة حقيقية لتطور، وانا سأساعدك على ذالك♥️</p>
 <hr>
@@ -59,6 +61,7 @@
     <hr>
 <h6>الحل</h6>
 </div>
+</div>
 <h2>
     بعد تفكيرٍ عميق في طرق تعلّم اللغة، توصّلتُ إلى الحل الأمثل  
     وهو نظام 
@@ -68,7 +71,7 @@
     <h3> The Round</h3>
 <div class="round">
   
-    <img src="photos/ad1.png "alt="photo">
+    <img src="photos/ad1.png"alt="Emo-Tion">
         <h2>
         الدورة عبارة عن أسبوع متجدّد يركّز على المهارات الأربع</h2>
         <ul class="skills-list">
@@ -87,14 +90,14 @@
           <hr>
 </div>
 <div class="round">
-    <img src="photos/ad2.png   " alt="photo">
+    <img src="photos/ad2.png" alt="Emo-Tion">
     <p>
         في الـ <span dir="ltr">Round</span> نواجه كل العقبات التي تواجهك إذا كانت في اللغة نفسها أم في الحياة عموماً أثناء تعلمك بحلول عملية مناسبة لشخصك وأسلوب حياتك
       </p>
       <hr>
 </div>
 <div class="round">
-    <img src="photos/ad3.png  " alt="photo"> 
+    <img src="photos/ad3.png" alt="Emo-Tion"> 
     <p>
         ستبدأي الـ <span dir="ltr">Round</span> مجهزة بأهداف عملية، جدول أعمال محدد، وخطة واضحة. 
         ففي كل يوم من هذا الأسبوع التعليمي المفيد سنكون معك خطوة بخطوة لنتأكد بأنك نلتِ الفائدة القصوى من هذه التجربة.
@@ -133,10 +136,10 @@
         العالية</div>
     </div>
 <h6>هذه الخطوات مهمة لضمان نجاح خطتك</h6>
-    <div class="tip-box" id="tipBox">  <img src="photos/ad8.png  " alt="photo" id="remember"> </div>
+    <div class="tip-box" id="tipBox">  <img src="photos/ad8.PNG" alt="Emo-Tion" id="remember"> </div>
     <div class="btn-group">
-      <button id="tipButton" onclick="showTip()">Click me</button>
-      <button id="returnButton" onclick="returnToStart()">Return</button>
+      <button type="button" id="tipButton" onclick="showTip()">Click me</button>
+      <button type="button" id="returnButton" onclick="returnToStart()">Return</button>
     </div>
 </div>
 <h6>والان ماذا حدث بعد اول اسبوع لك معنا؟</h6>
@@ -157,8 +160,8 @@
         </div>
 
         <div class="scroll-arrows">
-            <button class="scroll-arrow" onclick="scrollBoard('scrollableBoard', -50)">&#9650;</button>
-            <button class="scroll-arrow" onclick="scrollBoard('scrollableBoard', 50)">&#9660;</button>
+            <button type="button" class="scroll-arrow" aria-label="التمرير لأعلى" onclick="scrollBoard('scrollableBoard', -50)">&#9650;</button>
+            <button type="button" class="scroll-arrow" aria-label="التمرير لأسفل" onclick="scrollBoard('scrollableBoard', 50)">&#9660;</button>
         </div>
     </div>
     <img src="photos/ad9.png" alt="Character" class="character">
@@ -178,7 +181,8 @@
       </div>
      
     </div>
-    <center><button  id="spinBtn" onclick="spin()">spin</button></center>
+    <center><button type="button" id="spinBtn" onclick="spin()">spin</button></center>
+    <p id="wheelResult" class="wheel-result" dir="rtl" aria-live="polite"></p>
   </div>
 </div>
 
@@ -192,7 +196,7 @@
 
 
   <div class="test-button">
-    <button onclick="startQuiz()">test</button>
+    <button type="button" onclick="startQuiz()">test</button>
     </div>
 
 
@@ -219,8 +223,8 @@
             id="studentPhone"
             placeholder="+966..."
             required
-        ?*>
-<!--
+        >
+
 <label for="studentLevel">مستواك في الإنجليزية</label>
 <select id="studentLevel">
     <option value="Unknown">لا أعرف مستواي</option>
@@ -234,13 +238,12 @@
 <button type="submit">إرسال طلب التسجيل</button>
 </form>
 
-<p id="bookingMessage"></p>
+<p id="bookingMessage" aria-live="polite"></p>
 </section>
--->
 
 <div class="testimonial-card">
     <div class="profile">
-        <img src="photos/saudiflag.jpg" alt="profile">
+        <img src="photos/saudiflag.jpg" alt="Saudi Arabia flag">
         <div>
             <h3>Jouly / Saudi Arabia</h3>
             <span></span>
@@ -250,14 +253,14 @@
         <p class="testimonial-text-arabic">
             انا جولي استفدت من معلمتي اشياء كثيره منها تعلم الارقام الكبيره و ترتيب الجمل و النطق الصحيح والاختصارات وتعلم اللغه بسهوله و خلال الحصه تطلب مننا تحدي باللغه الانجليزيه نتكلم فقط باللغه الانجليزيه و اي شخص يتكلم عربي تطلب منه كتابه في ورقه عن نص معين و هذا ساعدني في الكتابه و النطق الصحيح والالقاء وتحسن النطق عندي كثير و تعلمت منها كلمات جديده وشكرا معلمتي ايمان على جهدك معي و الحصص ممتعه جدا و مرحه شكرا 
         </p>
-        <button class="read-more-btn">Read More</button>
+        <button type="button" class="read-more-btn">Read More</button>
     </div>
     <div class="stars">★★★★★</div>
 </div>
 <!-- Card 2 -->
 <div class="testimonial-card">
     <div class="profile">
-        <img src="photos/Sudanflag.jpg" alt="profile">
+        <img src="photos/Sudanflag.jpg" alt="Sudan flag">
         <div>
             <h3>Shahd / Sudan</h3>
             <span></span>
@@ -267,14 +270,14 @@
         <p class="testimonial-text">
             I'm Shahd I was a student with Ms Ema. I really improved in English and I loved the language very much because of this teacher. Her explanations helped me understand the grammar rules wonderfully. Her teaching method is easy and quick to understand and her use of examples helped me understand the lessons quickly. I really enjoyed her lessons. To this day, I study from the summaries she prepared for us! I want to mention that she was very kind to us and helped us learn from our mistakes. Overall, it was a valuable experience, especially because of your deep knowledge of the language and attractive teaching methods. Thank you for your fruitful effort.
         </p>
-        <button class="read-more-btn">Read More</button>
+        <button type="button" class="read-more-btn">Read More</button>
     </div>
     <div class="stars">★★★★★</div>
 </div>
 <!-- Card 3 -->
 <div class="testimonial-card">
     <div class="profile">
-        <img src="photos/egyptflag.jpg" alt="profile">
+        <img src="photos/egyptflag.jpg" alt="Egypt flag">
         <div>
             <h3>Um Rasil / Egypt</h3>
             <span></span>
@@ -284,7 +287,7 @@
         <p class="testimonial-text-arabic" dir="rtl">
             تيتشير ايمان من التيتشير اللي عندهم ضمير في شغلهم وانا بناتي الاتنين الحمدلله استفدنا منها كتير وعندها طريقه في الشرح واختصار المعلومه بطريقه كتير حلوه انا كمان استفدت منها جدا
         </p>
-        <button class="read-more-btn">Read More</button>
+        <button type="button" class="read-more-btn">Read More</button>
     </div>
     <div class="stars">★★★★★</div>
 </div>
@@ -296,7 +299,7 @@
   <div class="us-card">
 
 <div class="about-img">
- <img src="photos/about11.jpeg  " alt="photo"> 
+ <img src="photos/about11.jpeg" alt="Emo-Tion"> 
 </div>
 <div class="text">
 <h2>
@@ -335,56 +338,53 @@ VIP 👑
 مواد إضافية لتطوير مهاراتك في <span>Reading</span> و <span>Listening</span>
 </p>
         </div>
- 
+    </div>
+
+  <div class="us-card">
+
+    <div class="about-img">
+     <img src="photos/tecket1.JPG" alt="Emo-Tion"> 
     </div>
     </div>
 
   <div class="us-card">
 
     <div class="about-img">
-     <img src="photos/tecket1.jpg  " alt="photo"> 
+     <img src="photos/tecket1.JPG" alt="Emo-Tion"> 
     </div>
     </div>
 
   <div class="us-card">
 
     <div class="about-img">
-     <img src="photos/tecket1.jpg  " alt="photo"> 
+     <img src="photos/tecket2.JPG" alt="Emo-Tion"> 
     </div>
     </div>
 
   <div class="us-card">
 
     <div class="about-img">
-     <img src="photos/tecket2.jpg  " alt="photo"> 
+     <img src="photos/tecket3.JPG" alt="Emo-Tion"> 
     </div>
     </div>
 
   <div class="us-card">
 
     <div class="about-img">
-     <img src="photos/tecket3.jpg  " alt="photo"> 
+     <img src="photos/tecket4.JPG" alt="Emo-Tion"> 
     </div>
     </div>
 
   <div class="us-card">
 
     <div class="about-img">
-     <img src="photos/tecket4.jpg  " alt="photo"> 
+     <img src="photos/tecket5.JPG" alt="Emo-Tion"> 
     </div>
     </div>
-
-  <div class="us-card">
-
-    <div class="about-img">
-     <img src="photos/tecket5.jpg  " alt="photo"> 
-    </div>
-    </div>
-    <section id="contact" style="margin-top:30px; padding:15px; background-color:#f8f0ff; border-radius:10px;">
+    <section class="contact-box" style="margin-top:30px; padding:15px; background-color:#f8f0ff; border-radius:10px;">
         <p>ابدائي خطتك على الواتساب</p>
         <a href="https://wa.me/message/RN3T7G7GLWWIA1">WhatsApp</a>
     </section>
-</div>
 </div>
 
 <div class="about_us hidden" id="aboutUs">
@@ -418,8 +418,7 @@ VIP 👑
         <img src="photos/ema1.png" alt="Ms. Eman">
         <div class="text">
             <h2 dir="ltr">عن المؤسسة - إيمان المادح</h2>
-            <p dir="ltr">أنا إيمان، معلمة لغة إنجليزية بخبرة متنوعة مع طلاب من أعمار ومستويات مختلفة آمنت منذ البداية أن اللغة ليست مجرد قواعد، بل هي وسيلة تمنحنا الثقة، وتساعدنا على إيصال أصواتنا بوضوح على مدار السنوات، قدّمت أكثر من مئة صف ناجح، من المستويات المبتدئة حتى المتقدمة، مستخدمة مناهج وأساليب متعددة لألائم كل عقلية وكل طريقة تعلم بالنسبة لي، أعظم إنجاز هو أن أرى طالبةً تتحدث الإنجليزية بثقة جديدة، أو تستخدمها لتفتح بابًا في حياتها لم يكن متاحًا من قبل ، أؤمن أن رسالتي في الحياة أن أتعلم وأعلّم
-
+            <p dir="ltr">أنا إيمان، معلمة لغة إنجليزية بخبرة متنوعة مع طلاب من أعمار ومستويات مختلفة آمنت منذ البداية أن اللغة ليست مجرد قواعد، بل هي وسيلة تمنحنا الثقة، وتساعدنا على إيصال أصواتنا بوضوح على مدار السنوات، قدّمت أكثر من مئة صف ناجح، من المستويات المبتدئة حتى المتقدمة، مستخدمة مناهج وأساليب متعددة لألائم كل عقلية وكل طريقة تعلم بالنسبة لي، أعظم إنجاز هو أن أرى طالبةً تتحدث الإنجليزية بثقة جديدة، أو تستخدمها لتفتح بابًا في حياتها لم يكن متاحًا من قبل ، أؤمن أن رسالتي في الحياة أن أتعلم وأعلّم</p>
         </div>
     </div>
 
@@ -440,7 +439,7 @@ VIP 👑
       <!-- الكارد الخامس -->
       <div class="us-card ">
          
-        <img src="photos/uscard5.png" alt="">
+        <img src="photos/uscard5.png" alt="قيم منصة Emo-Tion">
         <div class="text">
            <h2 dir="ltr">قيم المنصة</h2>
            <p dir="rtl">التمكين: نؤمن أن اللغة تفتح أبواب القيادة والفرص</p>
@@ -459,23 +458,92 @@ VIP 👑
         </div>
     </div>
 </div>
-</div>
 <div class="quiz-page hidden" id="quizPage">
     <h1 id="top"></h1>
     <div class="container">
+        <div class="quiz-progress" dir="rtl">
+            <p id="quizProgressText">المستوى 1 من 5</p>
+            <div class="quiz-progress-track"><div id="quizProgressBar"></div></div>
+        </div>
         <div id="quiz"></div>
         <div id="message" class="message hidden"></div>
-        <button id="nextBtn" onclick="nextLevel()" class="hidden">Next Level</button>
+        <button type="button" id="nextBtn" onclick="nextLevel()" class="hidden">Next Level</button>
         <hr>
         <h2 class="we">ممكن تتخطي الامتحان إذا تعرفين بالفعل مستواك و تتوجهي للواتساب </h2>
     </div>
-    <section id="contact" style="margin-top:30px; padding:15px; background-color:#f8f0ff; border-radius:10px;">
+    <section class="contact-box" style="margin-top:30px; padding:15px; background-color:#f8f0ff; border-radius:10px;">
         <p>-اختباراك مجرد بداية.. في الواتساب نضع خطتك لتتقدمي خطوة بخطوة✨</p>
         <p>ابدائي خطتك على الواتساب</p>
         <a href="https://wa.me/message/RN3T7G7GLWWIA1">WhatsApp</a>
     </section>
 </div>
+
+<!-- ===== الحسابات: تسجيل الدخول / إنشاء حساب ===== -->
+<section class="auth-page hidden" id="authPage" dir="rtl">
+    <div class="auth-card">
+        <h2>أهلاً بك في Emo-Tion 💗</h2>
+        <p>سجّلي حسابك عشان تنحفظ نتيجتك في الاختبار ولون العجلة وطلباتك، وتلقينها كل مرة ترجعين.</p>
+        <p id="authConfigNotice" class="auth-notice hidden">⚠️ الحسابات لسه ما تفعّلت من إدارة المنصة. جرّبي بعد قليل 💗</p>
+
+        <div class="auth-tabs">
+            <button type="button" id="loginTabBtn" class="auth-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+            <button type="button" id="signupTabBtn" class="auth-tab" onclick="switchAuthTab('signup')">حساب جديد</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <label for="loginEmail">البريد الإلكتروني</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email">
+            <label for="loginPassword">كلمة المرور</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+            <button type="submit" id="loginSubmitBtn">دخول</button>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden">
+            <label for="signupName">اسمك</label>
+            <input type="text" id="signupName" placeholder="اكتبي اسمك" required autocomplete="name">
+            <label for="signupEmail">البريد الإلكتروني</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required autocomplete="email">
+            <label for="signupPassword">كلمة المرور (6 أحرف على الأقل)</label>
+            <input type="password" id="signupPassword" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+            <button type="submit" id="signupSubmitBtn">إنشاء حسابي</button>
+        </form>
+
+        <p id="authMessage" class="auth-message" aria-live="polite"></p>
+    </div>
+</section>
+
+<!-- ===== حسابي ===== -->
+<section class="dashboard-page hidden" id="dashboardPage" dir="rtl">
+    <div class="auth-card">
+        <h2>حسابي 💗</h2>
+        <p class="dash-welcome">أهلاً <span id="dashName">طالبتنا</span> 🌸</p>
+        <p id="dashEmail" class="dash-email" dir="ltr"></p>
+
+        <div class="dash-grid">
+            <div class="dash-box">
+                <h3>نتيجة اختبار المستوى</h3>
+                <p id="dashLevel">لسه ما سويتِ الاختبار</p>
+            </div>
+            <div class="dash-box">
+                <h3>لون العجلة</h3>
+                <p id="dashWheel">لسه ما دوّرتِ العجلة</p>
+            </div>
+        </div>
+
+        <h3 class="dash-history-title">نتائجي المحفوظة</h3>
+        <ul id="dashHistory" class="dash-history"></ul>
+        <p id="dashMessage" class="auth-message" aria-live="polite"></p>
+
+        <div class="dash-actions">
+            <button type="button" onclick="startQuiz()">ابدئي الاختبار</button>
+            <button type="button" onclick="showHome()">الصفحة الرئيسية</button>
+            <button type="button" id="signOutBtn" class="signout-btn">تسجيل الخروج</button>
+        </div>
+    </div>
+</section>
+
 <script src="script.js"></script>
+<script src="auth.js"></script>
     
 </body>
 </html>
