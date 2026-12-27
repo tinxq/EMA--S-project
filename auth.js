@@ -3,7 +3,7 @@ const SUPABASE_URL = "https://jcnuivyhwcntrnbqftyx.supabase.co";
 
 const SUPABASE_ANON_KEY = "sb_publishable_xVd6kEbtiykp0FkbYHB1lA_1_XW0Csn";
 
-const TEACHER_WHATSAPP_NUMBER = "966504756260"; // TODO: temporary (Tota's number) - replace with teacher's number when confirmed
+const TEACHER_WHATSAPP_NUMBER = "966574601563"; // Teacher's confirmed number
 
 
 (function () {
